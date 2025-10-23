@@ -7,13 +7,28 @@ use Illuminate\Database\Eloquent\Model;
 class Category_product extends Model
 {
     protected $table = 'category_product';
-    protected $fillable = ['name', 'description'];
+
+    /**
+     * fillable
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'name', 
+        'description'
+    ];
 
     public function get_category_product()
     {
         return $this->select('*');
     }
 
+    /**
+     * storeSupplier
+     *
+     * @param  mixed $request
+     * @return void
+     */
     public function storeCategory($request)
     {
         return $this->create([
@@ -23,7 +38,11 @@ class Category_product extends Model
     }
 
     /**
-     * Update data kategori
+     * updateSupplier
+     *
+     * @param  mixed $id
+     * @param  mixed $request
+     * @return void
      */
     public function updateCategory($id, $request)
     {

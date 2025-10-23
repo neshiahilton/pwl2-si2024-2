@@ -5,14 +5,31 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
+// Redirect root ke halaman login
+Route::get('/', function () {
+    return redirect()->route('login');
+});
 
-// Route untuk halaman utama/dashboard
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+// Route Authentication
+Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 
-// Route untuk semua fitur CRUD (Create, Read, Update, Delete)
-Route::resource('products', ProductController::class);
-Route::resource('suppliers', SupplierController::class);
-Route::resource('transaksi', TransaksiController::class);
-Route::resource('category', CategoryController::class);
+Route::get('/register', [AuthController::class, 'registerForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.process');
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Route yang dilindungi login (Auth Middleware)
+Route::middleware(['auth'])->group(function () {
+    // Route untuk halaman utama/dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Route untuk semua fitur CRUD (Create, Read, Update, Delete)
+    Route::resource('products', ProductController::class);
+    Route::resource('suppliers', SupplierController::class);
+    Route::resource('transaksi', TransaksiController::class);
+    Route::resource('category', CategoryController::class);
+});

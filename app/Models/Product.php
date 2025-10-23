@@ -35,7 +35,13 @@ class Product extends Model
     }
     
 
-    // Tambahkan metode untuk menyimpan data
+
+    /**
+     * storeSupplier
+     *
+     * @param  mixed $request
+     * @return void
+     */
     public static function storeProduct($request, $image)
     {
         // Simpan produk baru menggunakan mass assignment
@@ -50,7 +56,13 @@ class Product extends Model
         ]);
     }
 
-    // Tambahkan metode untuk edit data
+    /**
+     * updateSupplier
+     *
+     * @param  mixed $id
+     * @param  mixed $request
+     * @return void
+     */
     public static function updateProduct($id, $request, $image = null)
     {
         $product = self::find($id);

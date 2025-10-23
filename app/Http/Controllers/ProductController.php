@@ -2,17 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
 use Illuminate\View\View;
+use App\Models\Product;
 use App\Models\Category_product;
 use App\Models\Supplier;
-
-//import return type redirectResponse
 use Illuminate\Http\RedirectResponse;
-
-//import Facades Storage
 use Illuminate\Support\Facades\Storage;
-
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -58,7 +53,6 @@ class ProductController extends Controller
 
     /**
     * store
-    * digunakan untuk insert data ke dalam database dan melakukan upload gambar
     *
     * @param  Request $request
     * @return RedirectResponse
@@ -99,7 +93,6 @@ class ProductController extends Controller
         return redirect()->route('products.index')
                          ->with('error', 'Failed to upload image (request).');
     }
-    // app/Http/Controllers/ProductController.php
 
     /**
      * show
@@ -187,7 +180,7 @@ class ProductController extends Controller
             ];
             $update_product = $product_model->updateProduct($id, $request_data);
         }
-        //redirect to index
+
         return redirect()->route('products.index')->with(['success' => 'Data Berhasil Diubah!']);
     }
 

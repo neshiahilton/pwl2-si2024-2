@@ -272,6 +272,71 @@
         .action-buttons .btn-danger { background-color: #fee2e2; color: #b91c1c; border: none; }
         .action-buttons .btn-danger:hover { background-color: #fecaca; }
 
+        /* Taruh ini di public/css/app.css atau file CSS-mu */
+        .profile-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        /* Ini jika kamu pakai inisial nama, bukan gambar */
+        .profile-initial {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #007bff; /* Ganti warnanya */
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Jika pakai gambar, gunakan class ini */
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute;
+            right: 0; 
+            top: 100%; 
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1; 
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 8px; /* Kasih jarak sedikit */
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block; 
+            font-family: Arial, sans-serif;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .show {
+            display: block;
+        }
     </style>
     @stack('styles')
 </head>

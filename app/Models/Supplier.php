@@ -2,19 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Supplier extends Model
 {
-    use HasFactory;
-
-    /**
-     * The table associated with the model.
-     * Secara eksplisit memberitahu Laravel untuk menggunakan tabel 'supplier'.
-     *
-     * @var string
-     */
     protected $table = 'supplier';
 
     /**
@@ -32,7 +23,6 @@ class Supplier extends Model
     ];
 
     public function get_supplier(){
-        // Karena tabel supplier tidak perlu join, kita hanya select semua datanya
         $sql = $this->select("supplier.*");
         return $sql;
     }
@@ -51,7 +41,8 @@ class Supplier extends Model
             'contact_name'  => $request->contact_name,
             'phone'         => $request->phone,
             'address'       => $request->address,
-            'notes'         => $request->notes
+            'notes'         => $request->notes,
+            'status'        => $request->status
         ]);
     }
 
@@ -73,6 +64,7 @@ class Supplier extends Model
                 'phone'         => $request['phone'],
                 'address'       => $request['address'],
                 'notes'         => $request['notes'],
+                'status'        => $request['status']
             ];
 
             $supplier->update($data);

@@ -99,7 +99,6 @@
 @endsection
 
 @section('scripts')
-    {{-- Script Anda tidak diubah dan tetap sama --}}
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         let bill = {};
